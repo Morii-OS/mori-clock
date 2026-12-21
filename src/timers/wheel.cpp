@@ -304,6 +304,7 @@ bool Wheel::keyPress(const KeyEvent& event)
 
 WheelPicker::WheelPicker(Window* window, std::vector<WheelColumn> columns)
 {
+    setTouchBehavior(TouchBehavior::Drag);
     setTracksHover(true);
     for (WheelColumn& column : columns) {
         const std::string unit = column.unit;

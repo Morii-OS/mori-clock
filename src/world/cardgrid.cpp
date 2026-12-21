@@ -48,6 +48,7 @@ static double cardHeight()
 
 CardGrid::CardGrid()
 {
+    setTouchBehavior(TouchBehavior::HoldToDrag);
     setName("world:grid");
 }
 
@@ -369,6 +370,13 @@ void CardGrid::pointerRelease(const PointerEvent& event)
 {
     if (event.button != MouseButton::Left)
         return;
+    if (m_dragging && event.device == PointerDevice::TouchScreen && !window()->pointerInside()) {
+        const auto current = std::find(m_cards.begin(), m_cards.end(), m_pressed);
+        if (current != m_cards.end() && m_dragFrom < m_cards.size()) {
+            m_cards.erase(current);
+            m_cards.insert(m_cards.begin() + ptrdiff_t(m_dragFrom), m_pressed);
+        }
+    }
     endDrag();
 }
 

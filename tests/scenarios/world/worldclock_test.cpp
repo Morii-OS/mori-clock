@@ -198,6 +198,23 @@ TEST(WorldClockScenario, TheDayLabelTurnsOverAtMidnight)
     EXPECT_NE(card->captionText(), before);
 }
 
+TEST(WorldClockScenario, CancelingATouchDragKeepsTheCityOrder)
+{
+    PageFixture fixture;
+    fixture.context.settings().setValue("WorldClock/Cities", List{"Asia/Tokyo", "Europe/London"});
+    WorldClockPage* page = showPage(fixture);
+    const RectF first = fixture.driver.frame("world:card:Asia/Tokyo");
+    const RectF second = fixture.driver.frame("world:card:Europe/London");
+    TestInput::touchDown(fixture.window, 1, {first.x + first.width / 2, first.y + first.height / 2}, 1000);
+    TestInput::touchMotion(fixture.window, 1, {second.x + second.width / 2, second.y + second.height / 2}, 1600);
+    fixture.driver.layout();
+    EXPECT_EQ(page->grid()->card("Asia/Tokyo")->parent()->parent(), fixture.window.overlay());
+    TestInput::touchCancel(fixture.window);
+    ASSERT_TRUE(settle(fixture, page));
+    EXPECT_EQ(page->cities().zoneIds(), (List{"Asia/Tokyo", "Europe/London"}));
+    EXPECT_EQ(fixture.driver.frame("world:card:Asia/Tokyo").x, first.x);
+}
+
 TEST(WorldClockScenario, DraggingACardLiftsItIntoTheWindowOverlayAndReorders)
 {
     PageFixture fixture;

@@ -252,6 +252,7 @@ public:
     explicit EditorRoot(std::unique_ptr<View> content)
         : m_content(content.get())
     {
+        setTouchBehavior(TouchBehavior::Drag);
         addChild(std::move(content));
     }
 
