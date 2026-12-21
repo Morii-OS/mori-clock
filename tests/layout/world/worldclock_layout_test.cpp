@@ -250,7 +250,13 @@ TEST_P(WorldClockLayout, TheCityListBarSitsAtTheDialogsEdgeAndCorner)
     list->setVerticalBarPolicy(ScrollView::BarPolicy::AlwaysOn);
     dialogDriver.layout();
     const SizeF size = window->size();
-    // The whole width, down to the bottom edge.
+    View* search = dialogDriver.find("world:search");
+    ASSERT_NE(search, nullptr);
+    EXPECT_EQ(search->parent(), list->parent());
+    EXPECT_EQ(search->mapToWindow({0, 0}).x, 16);
+    EXPECT_EQ(search->mapToWindow({search->geometry().width, 0}).x, size.width - 16);
+    EXPECT_EQ(search->geometry().bottom() + 12, list->geometry().y);
+
     EXPECT_EQ(list->mapToWindow({0, 0}).x, 0);
     EXPECT_EQ(list->mapToWindow({list->geometry().width, list->geometry().height}).x, size.width);
     EXPECT_EQ(list->mapToWindow({0, list->geometry().height}).y, size.height);

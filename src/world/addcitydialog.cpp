@@ -27,8 +27,8 @@ using cutefish::i18n::tr;
 
 namespace clockapp::world {
 
-static constexpr double kWidth = 420;
-static constexpr double kHeight = 520;
+static constexpr double kWidth = 452;
+static constexpr double kHeight = 536;
 static constexpr double kSearchHeight = 32;
 static constexpr double kSearchGap = 12;
 static constexpr double kRowHeight = 46;
@@ -154,9 +154,6 @@ private:
     bool m_added = false;
 };
 
-// The search field. The list is the dialog's own child beside it, so it can
-// run the dialog's full width with its bar at the right edge; the content
-// places it.
 class AddCityDialog::Content : public View
 {
 public:
@@ -165,6 +162,7 @@ public:
     {
         setName("world:add-city");
         search = addChild<SearchBox>();
+        m_dialog.m_list = addChild<ListView>();
         empty = addChild<Label>(tr("No matching cities"));
         empty->setTextAlignment(Label::TextAlignment::Center);
     }
@@ -178,14 +176,10 @@ protected:
     void layout() override
     {
         const double width = geometry().width;
-        search->setGeometry({0, 0, width, kSearchHeight});
+        search->setGeometry({kRowInset, 0, width - 2 * kRowInset, kSearchHeight});
         const double listTop = kSearchHeight + kSearchGap;
-        if (ListView* list = m_dialog.m_list; list && parent()) {
-            const RectF dialog = parent()->localRect();
-            const double top = geometry().y + listTop;
-            list->setGeometry({0, top, dialog.width, std::max(0.0, dialog.height - top)});
-        }
         const double area = std::max(0.0, geometry().height - listTop);
+        m_dialog.m_list->setGeometry({0, listTop, width, area});
         const SizeF hint = empty->sizeHint();
         empty->setGeometry({0, listTop + style::centred(area, hint.height), width, std::ceil(hint.height)});
         empty->setColor(style::secondaryText());
@@ -208,9 +202,9 @@ AddCityDialog::AddCityDialog(Window& parent, const CityDatabase& database, const
     std::stable_sort(m_all.begin(), m_all.end(),
                      [&collator](const City* a, const City* b) { return collator.compare(a->name, b->name) < 0; });
 
-    m_dialog = std::make_unique<DialogWindow>(&parent, tr("Add City"), kWidth + 32);
+    m_dialog = std::make_unique<DialogWindow>(&parent, tr("Add City"), kWidth);
+    m_dialog->setEdgeToEdge(true);
     m_content = m_dialog->setContent<Content>(*this);
-    m_list = m_dialog->window()->contentView()->addChild<ListView>();
     m_list->setName("world:results");
     m_list->setRowHeight(kRowHeight);
     m_list->setMargins({kRowInset, 0, kRowInset, kRowInset});
