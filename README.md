@@ -2,7 +2,10 @@
 
 The clock of the Mori desktop: the time in the cities you follow, alarms, a stopwatch and timers, each a tab of one window.
 
-<img src="screenshots/clock.png" alt="Clock" width="799">
+<img src="screenshots/clock.png" alt="Mori Clock" width="799">
+
+*Inherited reference capture, not a Mori OS screenshot: the image holds only the application window, with no Cutefish name in it, while the decoration and the desktop behind it are upstream's. Mori's own captures come once
+the Mori session boots - see [screenshots/README.md](screenshots/README.md).*
 
 Alarms and timers ring through a small session service, so they go off
 with the window closed and are back where they were after a restart.
@@ -58,3 +61,7 @@ for how the pieces fit.
 integration, the reusable workflows in
 [`Morii-OS/.github`](https://github.com/Morii-OS/.github), against Mori sources on
 every push and pull request.
+
+**Status.** Mori CI builds it and runs its 218 tests on every push and pull request. One test fails, on this branch and on Mori's own base, so the repository is not green yet. Mori publishes no download yet - no APT repository, no signing key of its own, no ISO to install from - so the way to use it is to build it from source.
+
+**Contributing.** [How to send a change](https://github.com/Morii-OS/.github/blob/main/CONTRIBUTING.md) - [build guide](https://github.com/Morii-OS/mori-os/blob/main/docs/building.md) - [where to ask](https://github.com/Morii-OS/.github/blob/main/SUPPORT.md)
